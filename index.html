@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Plot Duet · Listen to two lines</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head><body><header>
+  <h1><svg viewBox="0 0 44 42" aria-hidden="true"><path d="M3 36L14 22L28 16L41 4" stroke="var(--a)" stroke-width="5" fill="none"/><path d="M3 10L16 12L29 28L41 33" stroke="var(--b)" stroke-width="5" fill="none"/></svg>Plot Duet</h1>
+  <p>Listen to two lines. Find where they trade places.</p>
+  <nav aria-label="Workspace"><button id="edit">Edit data</button><button id="help">How to listen</button></nav>
+</header>
+<main>
+ <div class="top">
+   <div>
+    <label for="example">Score sheet</label>
+    <select id="example"><option>Overtake</option><option>Broken line</option><option>Touch and return</option><option>Tied stretch</option><option>Photo finish</option></select>
+   </div>
+   <div class="legends"><span class="a">● A · Pluck</span><span class="b">◆ B · Reed</span></div>
+ </div>
+ <section class="studio" aria-label="Compare scores">
+  <div class="left">
+    <div class="axis"><span>Score / 100</span><span id="times"></span></div>
+    <svg id="score" role="img" aria-label="Two score lines. Use the sample slider for exact values, or open the table."></svg>
+    <div class="scrub">
+      <label for="dial">Sample</label>
+      <input type="range" id="dial" aria-describedby="sampleReadout" min="1" step="1" value="1">
+      <span id="position"></span>
+    </div>
+    <div class="transport">
+      <button id="play" class="primary">▶ Play all</button>
+      <button id="pair">Play pair</button>
+      <button id="prev" aria-label="Previous sample">←</button>
+      <button id="next" aria-label="Next sample">→</button>
+      <label class="check"><input id="listen" type="checkbox"> Sound on step</label>
+    </div>
+    <div id="error" role="alert"></div>
+  </div>
+  <div class="right">
+    <div class="measure">
+     <h2 id="now">Sample 1</h2>
+     <div class="values"><span class="a">● A <strong id="a"></strong></span><span class="b">◆ B <strong id="b"></strong></span></div>
+     <p id="lead"></p>
+    </div>
+    <div class="proof">
+      <h2 id="answer"></h2>
+      <p id="reason"></p>
+      <button id="jump"></button>
+    </div>
+  </div>
+ </section>
+ <div class="challenge">
+  <div><b>Try a missing score</b><p id="experiment"></p></div>
+  <button id="toggle"></button>
+ </div>
+ <details id="report"><summary>Inspect every sample and crossing</summary>
+   <div id="details"></div>
+ </details>
+ <footer>Equally spaced samples · Straight segments · No data leaves this tab</footer>
+ <p class="hidden" id="sampleReadout"></p>
+ <p class="hidden" role="status" aria-atomic="true" id="live"></p>
+</main>
+<dialog id="guide" aria-labelledby="usage">
+<h2 id="usage">How to listen</h2>
+<p>Use Play all, or focus the sample slider and use the arrow keys. Home and End jump to the edges. Enable Sound on step for a pair of notes with each move.</p>
+<p>A plays first with a plucked tone. B follows with a reedy tone. Higher scores sound higher. A dry double knock means a missing score. Zero is a low note. A close call may sound like a tie. Read the exact scores to check.</p>
+<p>A strict crossing is inside one complete interval, with different leaders at its ends. Points that tie and lines that coincide are listed separately. A gap cannot prove a crossing.</p>
+<p>Scores are invented for practice. Keep real student data private.</p>
+<form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<dialog id="input" aria-labelledby="inTitle">
+<h2 id="inTitle">Edit data</h2>
+<label for="raw">Enter 2–24 rows of A,B. Use integers 0–100 or ? for a missing value. Each row is one equally spaced sample. Use anonymous examples.</label>
+<textarea id="raw" rows="9" spellcheck="false" aria-describedby="invalid"></textarea>
+<p role="alert" id="invalid"></p>
+<div class="actions"><button id="apply" class="primary">Load scores</button><button id="cancel">Cancel</button></div>
+</dialog>
+<script src="voice.js"></script><script src="math.js"></script><script src="graph.js"></script><script src="app.js"></script>
+</body></html>
